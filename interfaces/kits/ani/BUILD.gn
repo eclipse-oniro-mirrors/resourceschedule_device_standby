@@ -27,6 +27,7 @@ copy_taihe_idl("copy_device_standby") {
 ohos_taihe("run_taihe") {
   taihe_generated_file_path = "${taihe_generated_file_path}"
   deps = [ ":copy_device_standby" ]
+  use_ats = true
   outputs = [
     "${taihe_generated_file_path}/src/ohos.resourceschedule.deviceStandby.ani.cpp",
     "${taihe_generated_file_path}/src/ohos.resourceschedule.deviceStandby.abi.c",
@@ -75,7 +76,7 @@ taihe_shared_library("device_standby_ani") {
 
 generate_static_abc("device_standby_abc") {
   base_url = "${taihe_generated_file_path}"
-  files = [ "${taihe_generated_file_path}/@ohos.resourceschedule.deviceStandby.ets" ]
+  files = [ "${taihe_generated_file_path}/@ohos.resourceschedule.deviceStandby.ats" ]
   is_boot_abc = "True"
   device_dst_file = "/system/framework/device_standby_abc.abc"
   dependencies = [ ":run_taihe" ]
