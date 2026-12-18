@@ -73,6 +73,7 @@ const std::string DUMP_ON_POWER_OVERUSED = "--poweroverused";
 const std::string DUMP_ON_ACTION_CHANGED = "--actionchanged";
 const int32_t EXTENSION_ERROR_CODE = 13500099;
 const uint64_t MAX_RESTORE_FILE_LENGTH = 128 * 1024 * 1024;
+const int32_t BLUETOOTH_UID = 1002;
 }
 
 StandbyServiceImpl::StandbyServiceImpl() {}
@@ -1292,6 +1293,12 @@ void StandbyServiceImpl::HandleBTServiceEvent(const int64_t value, const std::st
     nlohmann::json payload = nlohmann::json::parse(sceneInfo, nullptr, false);
     if (payload.is_discarded()) {
         STANDBYSERVICE_LOGE("parse json failed");
+        return;
+    }
+    if (!payload.contains("callingUid") || !payload.at("callingUid").is_string()) {
+        return;
+    }
+    if (std::atoi(payload.at("callingUid").get<std::string>().c_str()) != BLUETOOTH_UID) {
         return;
     }
     if (value == ResourceSchedule::ResType::BtServiceEvent::GATT_APP_REGISTER) {
